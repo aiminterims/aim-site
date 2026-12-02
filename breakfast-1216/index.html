@@ -293,13 +293,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         }catch(e){res(false)}
       });
     }
-    function tryFetch(){
-      var c=new AbortController(),t=setTimeout(function(){c.abort()},9000);
+    var PROXY='https://yzhwtuorejhjfspizkvp.supabase.co/functions/v1/reg-proxy?e=msk';
+    function tryDirect(){
+      var c=new AbortController(),t=setTimeout(function(){c.abort()},7000);
       return fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,signal:c.signal,keepalive:true}).then(function(){clearTimeout(t);return true},function(){clearTimeout(t);return false});
     }
+    function tryProxy(){
+      var c=new AbortController(),t=setTimeout(function(){c.abort()},9000);
+      return fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,signal:c.signal}).then(function(r){clearTimeout(t);return r.ok},function(){clearTimeout(t);return false});
+    }
+    function tryFetch(a){return a%2===0?tryDirect().then(function(x){return x||tryProxy()}):tryProxy().then(function(x){return x||tryDirect()})}
     function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
     (async function(){
-      for(var a=0;a<3;a++){if(await tryFetch()){ok();return}await wait(1200*(a+1))}
+      for(var a=0;a<3;a++){if(await tryFetch(a)){ok();return}await wait(1200*(a+1))}
       try{if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,new Blob([body],{type:'application/x-www-form-urlencoded'}))){await wait(1500);ok();return}}catch(e){}
       if(await viaFrame()){ok();return}
       go.disabled=false;go.textContent='Записаться';err.textContent='Не удалось отправить. Нажмите ещё раз или напишите @AndreyAFomin.';
