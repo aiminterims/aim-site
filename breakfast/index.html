@@ -258,6 +258,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     if(!/^@[A-Za-z0-9_]{4,32}$/.test(v.tg)){err.textContent='Укажите аккаунт Telegram в формате @username.';return}
     v.rid=rid();go.disabled=true;go.textContent='Отправляем…';
     var body=new URLSearchParams(v).toString();
+    // Копия заявки в CRM АИМ (вкладка «Автозагрузка»); не влияет на запись через Make.
+    try{fetch('https://yzhwtuorejhjfspizkvp.supabase.co/functions/v1/crm-event-intake?type=business_breakfast&city=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&date=2026-11-19',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,keepalive:true}).catch(function(){})}catch(e){}
     fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).then(function(){
       document.getElementById('tglink').href=BOT+'?start=bf_'+v.rid;
       document.querySelector('.form-card').classList.add('sent');
