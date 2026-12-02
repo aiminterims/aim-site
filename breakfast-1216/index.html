@@ -280,12 +280,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     if(v.phone.replace(/\D/g,'').length<10){err.textContent='Проверьте номер телефона.';return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){err.textContent='Проверьте email.';return}
     if(!/^@[A-Za-z0-9_]{4,32}$/.test(v.tg)){err.textContent='Укажите аккаунт Telegram в формате @username.';return}
-    v.rid=rid();go.disabled=true;go.textContent='Отправляем…';
+    if(!f._rid)f._rid=rid();v.rid=f._rid;go.disabled=true;go.textContent='Отправляем…';
     var body=new URLSearchParams(v).toString();
-    fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).then(function(){
-      document.getElementById('tglink').href=BOT+'?start=mo_'+v.rid;
-      document.querySelector('.form-card').classList.add('sent');
-    }).catch(function(){go.disabled=false;go.textContent='Записаться';err.textContent='Не удалось отправить. Проверьте интернет или напишите @AndreyAFomin.'});
+    function ok(){document.getElementById('tglink').href=BOT+'?start=mo_'+v.rid;document.querySelector('.form-card').classList.add('sent');}
+    function viaFrame(){
+      return new Promise(function(res){
+        try{
+          var n='fr'+Date.now(),fr=document.createElement('iframe');fr.name=n;fr.style.display='none';
+          var fm=document.createElement('form');fm.method='POST';fm.action=HOOK;fm.target=n;fm.style.display='none';
+          Object.keys(v).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=v[k];fm.appendChild(i)});
+          document.body.appendChild(fr);document.body.appendChild(fm);fm.submit();setTimeout(function(){res(true)},2500);
+        }catch(e){res(false)}
+      });
+    }
+    function tryFetch(){
+      var c=new AbortController(),t=setTimeout(function(){c.abort()},9000);
+      return fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,signal:c.signal,keepalive:true}).then(function(){clearTimeout(t);return true},function(){clearTimeout(t);return false});
+    }
+    function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+    (async function(){
+      for(var a=0;a<3;a++){if(await tryFetch()){ok();return}await wait(1200*(a+1))}
+      try{if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,new Blob([body],{type:'application/x-www-form-urlencoded'}))){await wait(1500);ok();return}}catch(e){}
+      if(await viaFrame()){ok();return}
+      go.disabled=false;go.textContent='Записаться';err.textContent='Не удалось отправить. Нажмите ещё раз или напишите @AndreyAFomin.';
+    })();
   });
 })();
 </script>
