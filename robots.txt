@@ -3,7 +3,6 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 Disallow: /sale/
-Disallow: /sport-20c0b7dd/
 
 User-agent: Yandex
 Allow: /
