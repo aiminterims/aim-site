@@ -141,7 +141,7 @@ def patch_ru(src, base):
     open(path, 'w', encoding='utf-8').write(html)
 
 def write_sitemap():
-    urls = [('/', '1.0', 'weekly'), ('/school/', '0.9', 'weekly'), ('/products/', '0.8', 'weekly'), ('/breakfast/', '0.6', 'weekly'), ('/breakfast-spb/', '0.6', 'weekly')]
+    urls = [('/', '1.0', 'weekly'), ('/school/', '0.9', 'weekly'), ('/products/', '0.8', 'weekly'), ('/andrey/', '0.8', 'monthly'), ('/breakfast/', '0.6', 'weekly'), ('/breakfast-spb/', '0.6', 'weekly')]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     import datetime
