@@ -76,6 +76,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(35,35,37,.92);backdrop-f
 .big{font-family:var(--display);font-weight:800;font-size:clamp(56px,8vw,92px);line-height:.95;color:var(--accent);letter-spacing:-.03em}
 .big small{display:block;font-family:var(--body);font-size:13px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-top:10px;letter-spacing:.12em}
 .new{font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,34px);color:var(--fg);line-height:1.1;white-space:nowrap}
+.new.disc{color:var(--accent);font-size:clamp(34px,4.6vw,52px)}
+.old.sm{font-size:clamp(15px,1.6vw,18px)}
+.pricebox .dtag{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pricebox .dseats{font-size:14px;color:var(--fg);font-weight:700}
 .pricebox small{flex-basis:100%;font-size:14px;color:var(--muted)}
 .facts{display:grid;gap:8px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 .facts b{color:var(--fg)}
@@ -212,7 +216,7 @@ main>section>.wrap,footer>.wrap{position:relative;z-index:1}
 </ol>
 </div>
 <div class="buy">
-<div class="pricebox"><span class="new">400 000 ₽</span></div>
+<div class="pricebox" data-base="400000" data-seats="4"><span class="new">400 000 ₽</span></div>
 <div class="facts">
 <p><b>Ағым басталуы:</b> 2027 жылғы 1 ақпан</p>
 <p><b>Ағымдағы орын:</b> 15</p>
@@ -220,7 +224,7 @@ main>section>.wrap,footer>.wrap{position:relative;z-index:1}
 </div>
 <div class="pay">
 <img alt="ЖТЖ (СБП) арқылы төлеуге арналған QR-код" height="132" src="/products/assets/qr-pay.png" width="132"/>
-<div><b>QR арқылы 400 000 ₽ төлеу</b><p>Банк қосымшасының камерасын кодқа бағыттаңыз. Содан кейін чекті Telegram-ға жіберіңіз <a href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">@AndreyAFomin</a>. Біз сізді топқа жазып, растама жібереміз.</p><a class="btn" href="https://qr.nspk.ru/BS1A003C3TJ5BHME8COANC2E58GCIDL2" rel="noopener" target="_blank">Телефоннан төлеу</a></div>
+<div><b data-base="400000">QR арқылы 400 000 ₽ төлеу</b><p>Банк қосымшасының камерасын кодқа бағыттаңыз. Содан кейін чекті Telegram-ға жіберіңіз <a href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">@AndreyAFomin</a>. Біз сізді топқа жазып, растама жібереміз.</p><a class="btn" href="https://qr.nspk.ru/BS1A003C3TJ5BHME8COANC2E58GCIDL2" rel="noopener" target="_blank">Телефоннан төлеу</a></div>
 </div>
 <p class="small">Өтінімдер орыннан көп пе? Алдымен оқуға төлегендерді таңдаймыз.</p>
 <p class="small">Төлемге дейін сұрақтар бар ма? <a href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">Telegram-ға жазыңыз</a>.</p>
@@ -240,12 +244,12 @@ main>section>.wrap,footer>.wrap{position:relative;z-index:1}
 <p class="lead" style="margin-top:6px">Кеңес нәтижесі бойынша сізді АИМ пулына қосу туралы шешім қабылдаймыз.</p>
 </div>
 <div class="buy">
-<div class="pricebox"><span class="new">40 000 ₽</span></div>
+<div class="pricebox" data-base="40000" data-seats="3"><span class="new">40 000 ₽</span></div>
 <div class="facts">
 </div>
 <div class="pay">
 <img alt="ЖТЖ (СБП) арқылы төлеуге арналған QR-код" height="132" src="/products/assets/qr-pay.png" width="132"/>
-<div><b>QR арқылы 40 000 ₽ төлеу</b><p>Банк қосымшасының камерасын кодқа бағыттаңыз. Содан кейін чекті Telegram-ға жіберіңіз <a href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">@AndreyAFomin</a>, біз кездесу уақытының нұсқаларын жібереміз.</p><a class="btn" href="https://qr.nspk.ru/BS1A003C3TJ5BHME8COANC2E58GCIDL2" rel="noopener" target="_blank">Телефоннан төлеу</a></div>
+<div><b data-base="40000">QR арқылы 40 000 ₽ төлеу</b><p>Банк қосымшасының камерасын кодқа бағыттаңыз. Содан кейін чекті Telegram-ға жіберіңіз <a href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">@AndreyAFomin</a>, біз кездесу уақытының нұсқаларын жібереміз.</p><a class="btn" href="https://qr.nspk.ru/BS1A003C3TJ5BHME8COANC2E58GCIDL2" rel="noopener" target="_blank">Телефоннан төлеу</a></div>
 </div>
 <p class="small">Төлемге дейін сұрақтар бар ма? <a href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">Telegram-ға жазыңыз</a>.</p>
 <p class="oferta">Төлем <a href="https://aim-interims.ru/oferta.pdf" rel="noopener" target="_blank">жария оферта</a> (PDF, орыс тілінде) талаптарын қабылдауды білдіреді.</p>
@@ -263,7 +267,7 @@ main>section>.wrap,footer>.wrap{position:relative;z-index:1}
 </ul>
 </div>
 <div class="buy">
-<div class="pricebox"><span class="new">10 000 ₽</span></div>
+<div class="pricebox" data-base="10000"><span class="new">10 000 ₽</span></div>
 <p class="small">нәтижелердің толық талдауы үшін</p>
 <div class="facts">
 <p><b>Тестің өзі:</b> тегін</p>
@@ -296,7 +300,7 @@ main>section>.wrap,footer>.wrap{position:relative;z-index:1}
 </ul>
 </div>
 <div class="buy">
-<div class="pricebox"><span class="new">100 000 ₽</span><small>сағатына. 10 кездесуден тұратын бағдарлама: 1 000 000 ₽</small></div>
+<div class="pricebox" data-base="100000" data-prog="1000000" data-seats="1"><span class="new">100 000 ₽</span><small>сағатына. 10 кездесуден тұратын бағдарлама: 1 000 000 ₽</small></div>
 <div class="facts">
 <p><b>Формат:</b> онлайн</p>
 <p><b>Бірінші кездесуге дейін:</b> бейнебайланыс арқылы қысқа (15–20 минут) әңгіме. Күтулеріңіз бен менің мүмкіндіктеріме тоқталып, бірінші сессияның күні мен уақытын келісеміз</p>
@@ -315,5 +319,41 @@ main>section>.wrap,footer>.wrap{position:relative;z-index:1}
 <p class="small"><a href="https://t.me/AndreyAFomin">@AndreyAFomin</a> · <a href="tel:+79119711519">+7 911 971 15 19</a> · <a href="mailto:af@aiminterims.ru">af@aiminterims.ru</a></p>
 </div>
 </footer>
+<script>
+/* Автоскидка АИМ: 15% на все продукты с 25.12.2026 00:01 по 31.12.2026 23:59 МСК. Включается и выключается сама. */
+(function(){
+  var START=Date.parse("2026-12-25T00:01:00+03:00"),END=Date.parse("2026-12-31T23:59:00+03:00"),PCT=15;
+  var offset=0,state=null,q=location.search;
+  var force=/[?&]discount=(on|preview)\b/.test(q)?"on":(/[?&]discount=off\b/.test(q)?"off":"");
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")}
+  function disc(n){return Math.round(n*(100-PCT)/100)}
+  function seatWord(n){return n===1?"место":(n<5?"места":"мест")}
+  var boxes=[].slice.call(document.querySelectorAll(".pricebox[data-base]")),pays=[].slice.call(document.querySelectorAll(".pay b[data-base]"));
+  boxes.forEach(function(b){b._orig=b.innerHTML});pays.forEach(function(b){b._orig=b.innerHTML});
+  function apply(on){
+    if(on===state)return;state=on;
+    boxes.forEach(function(b){
+      if(!on){b.innerHTML=b._orig;return}
+      var base=+b.getAttribute("data-base"),seats=b.getAttribute("data-seats"),prog=b.getAttribute("data-prog");
+      var h='<div class="dtag"><span class="tag o">Скидка '+PCT+'% до 31 декабря</span>';
+      if(seats)h+='<span class="dseats">Осталось '+seats+' '+seatWord(+seats)+' по скидке</span>';
+      h+='</div><span class="old sm">'+fmt(base)+'\u00a0₽</span><span class="new disc">'+fmt(disc(base))+'\u00a0₽</span>';
+      if(prog)h+='<small>за час. Программа из 10 встреч: <s>'+fmt(+prog)+'\u00a0₽</s> <b style="color:var(--fg)">'+fmt(disc(+prog))+'\u00a0₽</b></small>';
+      b.innerHTML=h;
+    });
+    pays.forEach(function(b){
+      if(!on){b.innerHTML=b._orig;return}
+      b.textContent="Оплатить "+fmt(disc(+b.getAttribute("data-base")))+"\u00a0₽ по QR (со скидкой "+PCT+"%)";
+    });
+  }
+  function now(){return Date.now()+offset}
+  function check(){apply(force?force==="on":(now()>=START&&now()<END))}
+  check();
+  if(!force){
+    try{fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var d=r.headers.get("date");if(d){var t=Date.parse(d);if(t)offset=t-Date.now();check()}}).catch(function(){})}catch(e){}
+    setInterval(check,15000);
+  }
+})();
+</script>
 </body>
 </html>
