@@ -300,7 +300,7 @@ main>section>.wrap,footer>.wrap{position:relative;z-index:1}
 </ul>
 </div>
 <div class="buy">
-<div class="pricebox" data-base="100000" data-prog="1000000" data-seats="1"><span class="new">100 000 ₽</span><small>per hour. Program of 10 sessions: 1,000,000 ₽</small></div>
+<div class="pricebox" data-base="100000" data-seats="1" data-prog="1000000"><span class="new">100 000 ₽</span><small>per hour. Program of 10 sessions: 1,000,000 ₽</small></div>
 <div class="facts">
 <p><b>Format:</b> online</p>
 <p><b>Before the first session:</b> a short (15–20 minute) video call. We will discuss your expectations and my capabilities and agree on the dates and time of the first session</p>
@@ -320,39 +320,54 @@ main>section>.wrap,footer>.wrap{position:relative;z-index:1}
 </div>
 </footer>
 <script>
-/* Автоскидка АИМ: 15% на все продукты с 25.12.2026 00:01 по 31.12.2026 23:59 МСК. Включается и выключается сама. */
+/* Автоскидка АИМ: 15% на все продукты с 25.12.2026 00:01 по 31.12.2026 23:59 МСК. Включается и выключается сама, без участия людей. */
 (function(){
   var START=Date.parse("2026-12-25T00:01:00+03:00"),END=Date.parse("2026-12-31T23:59:00+03:00"),PCT=15;
-  var offset=0,state=null,q=location.search;
-  var force=/[?&]discount=(on|preview)\b/.test(q)?"on":(/[?&]discount=off\b/.test(q)?"off":"");
-  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")}
+  var L={
+    ru:{tag:"Скидка 15% до 31 декабря",seat:function(n){return "Осталось "+n+" "+(n===1?"место":(n<5?"места":"мест"))+" по скидке"},paySfx:" (со скидкой 15%)"},
+    en:{tag:"15% off until 31 December",seat:function(n){return "Only "+n+" "+(n===1?"seat":"seats")+" left at the discount"},paySfx:""},
+    kk:{tag:"31 желтоқсанға дейін 15% жеңілдік",seat:function(n){return "Жеңілдікпен "+n+" орын қалды"},paySfx:""},
+    uz:{tag:"31-dekabrgacha 15% chegirma",seat:function(n){return "Chegirma bilan "+n+" ta joy qoldi"},paySfx:""},
+    hy:{tag:"15% զեղչ մինչև դեկտեմբերի 31-ը",seat:function(n){return "Զեղչով մնացել է "+n+" տեղ"},paySfx:""},
+    az:{tag:"31 dekabradək 15% endirim",seat:function(n){return "Endirimlə "+n+" yer qalıb"},paySfx:""}
+  };
+  var T=L[document.documentElement.lang]||L.ru,offset=0,state=null;
+  function sp(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")}
   function disc(n){return Math.round(n*(100-PCT)/100)}
-  function seatWord(n){return n===1?"место":(n<5?"места":"мест")}
+  function swap(html,base,mk){
+    var forms=[String(base).replace(/\B(?=(\d{3})+(?!\d))/g," "),String(base).replace(/\B(?=(\d{3})+(?!\d))/g,",")],out=html;
+    forms.forEach(function(f){if(out.indexOf(f)>-1)out=out.split(f).join(mk(f.indexOf(",")>-1?","  :" "))});
+    return out;
+  }
+  function fmtLike(n,sep){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,sep===","?",":"\u00a0")}
   var boxes=[].slice.call(document.querySelectorAll(".pricebox[data-base]")),pays=[].slice.call(document.querySelectorAll(".pay b[data-base]"));
-  boxes.forEach(function(b){b._orig=b.innerHTML});pays.forEach(function(b){b._orig=b.innerHTML});
+  boxes.forEach(function(b){b._o=b.innerHTML;var s=b.querySelector("small");b._small=s?s.innerHTML:null});
+  pays.forEach(function(b){b._o=b.innerHTML});
   function apply(on){
     if(on===state)return;state=on;
     boxes.forEach(function(b){
-      if(!on){b.innerHTML=b._orig;return}
+      if(!on){b.innerHTML=b._o;return}
       var base=+b.getAttribute("data-base"),seats=b.getAttribute("data-seats"),prog=b.getAttribute("data-prog");
-      var h='<div class="dtag"><span class="tag o">Скидка '+PCT+'% до 31 декабря</span>';
-      if(seats)h+='<span class="dseats">Осталось '+seats+' '+seatWord(+seats)+' по скидке</span>';
-      h+='</div><span class="old sm">'+fmt(base)+'\u00a0₽</span><span class="new disc">'+fmt(disc(base))+'\u00a0₽</span>';
-      if(prog)h+='<small>за час. Программа из 10 встреч: <s>'+fmt(+prog)+'\u00a0₽</s> <b style="color:var(--fg)">'+fmt(disc(+prog))+'\u00a0₽</b></small>';
+      var h='<div class="dtag"><span class="tag o">'+T.tag+'</span>';
+      if(seats)h+='<span class="dseats">'+T.seat(+seats)+'</span>';
+      h+='</div><span class="old sm">'+sp(base)+'\u00a0₽</span><span class="new disc">'+sp(disc(base))+'\u00a0₽</span>';
+      if(b._small!==null){
+        var sm=b._small;
+        if(prog)sm=swap(sm,+prog,function(sep){return "<s>"+fmtLike(+prog,sep)+"</s> <b style=\"color:var(--fg)\">"+fmtLike(disc(+prog),sep)+"</b>"});
+        h+="<small>"+sm+"</small>";
+      }
       b.innerHTML=h;
     });
     pays.forEach(function(b){
-      if(!on){b.innerHTML=b._orig;return}
-      b.textContent="Оплатить "+fmt(disc(+b.getAttribute("data-base")))+"\u00a0₽ по QR (со скидкой "+PCT+"%)";
+      if(!on){b.innerHTML=b._o;return}
+      var base=+b.getAttribute("data-base");
+      b.innerHTML=swap(b._o,base,function(sep){return fmtLike(disc(base),sep)})+T.paySfx;
     });
   }
-  function now(){return Date.now()+offset}
-  function check(){apply(force?force==="on":(now()>=START&&now()<END))}
+  function check(){var t=Date.now()+offset;apply(t>=START&&t<END)}
   check();
-  if(!force){
-    try{fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var d=r.headers.get("date");if(d){var t=Date.parse(d);if(t)offset=t-Date.now();check()}}).catch(function(){})}catch(e){}
-    setInterval(check,15000);
-  }
+  try{fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var d=r.headers.get("date");if(d){var t=Date.parse(d);if(t)offset=t-Date.now();check()}}).catch(function(){})}catch(e){}
+  setInterval(check,15000);
 })();
 </script>
 </body>
