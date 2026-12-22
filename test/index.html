@@ -302,7 +302,9 @@ async function sendToTeam(){
     const z=new JSZip();const parts=reportParts(s);for(const k in parts)z.file(k,parts[k]);
     const b64=await z.generateAsync({type:"base64",compression:"DEFLATE"});
     const fb=new URLSearchParams({id:st.sid,name:st.reg.name,tg:st.reg.tg,phone:st.reg.phone,email:st.reg.email||"",date:st.date,score:total+"%",paid:st.paid?(String(st.code||"").startsWith("PROMO")?"промокод":"оплачен"):"не оплачен",file:st.reg.name.replace(/[\\/:*?"<>|]/g,"").trim()+".docx",docx:b64});
-    await fetch(RES_HOOK,{method:"POST",mode:"no-cors",body:fb});
+    let sent=false;
+    try{if(navigator.sendBeacon)sent=navigator.sendBeacon(RES_HOOK,fb)}catch(e){}
+    if(!sent)await fetch(RES_HOOK,{method:"POST",mode:"no-cors",keepalive:true,body:fb});
   }catch(e){}
 }
 const LOGO=`<div class="logo" role="img" aria-label="Ассоциация интерим менеджеров"><svg viewBox="0 0 480 150" width="132" height="41" fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" aria-hidden="true"><polygon points="75,24 20,126 130,126"/><rect x="200" y="24" width="100" height="102" rx="10"/><polygon points="405,16 456,54 437,122 373,122 354,54"/></svg></div>`;
