@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Интерим как следующая ступень карьерной лестницы · Москва, 3 февраля</title>
-<meta name="description" content="Бизнес-завтрак в Москве 3 февраля 2027 для собственника бизнеса и топ-менеджера: Интерим как следующая ступень карьерной лестницы. Только 15 мест. Ведёт Андрей Фомин, основатель Ассоциации Интерим Менеджеров. Стоимость 3500 ₽.">
-<meta name="robots" content="noindex,nofollow">
+<title>Интерим как следующая ступень карьерной лестницы · бизнес-завтрак, Москва, 3 февраля</title>
+<meta name="description" content="Бизнес-завтрак в Москве 3 февраля 2027: интерим-менеджмент как следующая ступень карьерной лестницы. Ильгиз Валинуров и Андрей Фомин. Только 15 человек.">
 <link rel="icon" href="../assets/favicon.png?v=3" type="image/png"><link rel="shortcut icon" href="../favicon.ico?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +40,7 @@ header.site{position:sticky;top:0;z-index:20;background:rgba(35,35,37,.92);backd
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;white-space:nowrap}
 /* hero */
 .hero{display:block;max-width:760px;padding-block:28px 40px}
-.hero h1{font-size:clamp(30px,4.8vw,58px);font-weight:800}
+.hero h1{font-size:clamp(38px,6.4vw,80px);font-weight:800}
 .hero h1 span{color:var(--accent);display:block}
 .hero .lead{font-size:clamp(18px,2vw,22px);color:var(--muted);margin:22px 0 28px;max-width:34ch}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
@@ -53,10 +52,10 @@ header.site{position:sticky;top:0;z-index:20;background:rgba(35,35,37,.92);backd
 .btn:focus-visible,input:focus-visible,.ghost:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .seats{margin-left:14px;color:var(--muted);font-size:15px}
 /* speakers */
-.speakers{display:grid;grid-template-columns:1fr;gap:28px;margin-top:32px}
-.spk{background:var(--surface);border-radius:22px;overflow:hidden;min-width:0;display:grid;grid-template-columns:minmax(0,400px) 1fr}
-.spk img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover;object-position:50% 20%}
-.spk .t{padding:32px 34px 34px;align-self:center}
+.speakers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:32px}
+.spk{background:var(--surface);border-radius:22px;overflow:hidden;min-width:0}
+.spk img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
+.spk .t{padding:24px 26px 28px}
 .spk h3{font-size:26px;margin-bottom:6px}
 .spk .role{color:var(--accent);font-weight:700;margin-bottom:14px}
 .spk ul{margin:0;padding-left:20px;color:var(--muted)}
@@ -76,11 +75,9 @@ h2{font-size:clamp(28px,4vw,42px);margin:10px 0 26px}
 .place .big{font-family:var(--display);font-size:clamp(34px,5vw,56px);color:var(--accent);line-height:1}
 /* form */
 .form-card{background:var(--surface);border-radius:22px;padding:34px;display:grid;grid-template-columns:.9fr 1.1fr;gap:36px}
-footer{padding-block:34px 88px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer{padding-block:34px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:860px){
-  .spk{grid-template-columns:1fr}
-  .spk img{min-height:0;aspect-ratio:4/5}
   .hero,.cols,.place,.form-card{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -112,19 +109,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .form-card.sent .done{display:grid}
 @media (max-width:560px){.reg .two{grid-template-columns:1fr}}
 
-/* плавающий блок справа: канал и сайт всегда на виду */
-.float{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:grid;gap:10px;width:168px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.float small{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.float a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;border-radius:12px;padding:10px 12px;background:var(--accent);color:var(--accent-ink)}
-.float a.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
-.float a:hover{filter:brightness(1.08)}
-@media (min-width:1100px) and (max-width:1439px){body{padding-right:160px}header.site{margin-right:-160px}.float{width:136px}}
-@media (max-width:1099px){.float{top:auto;bottom:14px;transform:none;width:auto;grid-auto-flow:column;padding:8px;gap:8px;border-radius:16px}.float small{display:none}.float a{font-size:13px;padding:9px 12px}}
-@media (max-width:420px){.float{left:10px;right:10px;justify-content:stretch;grid-auto-flow:column;grid-auto-columns:1fr}}
-
 @media (min-width:861px){.cols{grid-template-rows:auto auto 1fr}.cols>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}.cols .list{grid-auto-rows:1fr}.cols .list li{align-items:center}.cols .list li::before{margin-top:0}}
 </style><script src="/assets/mobile-menu.js" defer></script><script src="/assets/contact-icons.js" defer></script>
 <link rel="canonical" href="https://aim-interims.ru/breakfast-moscow-0302/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Бизнес-завтрак АИМ: интерим-менеджмент как следующая ступень карьерной лестницы", "startDate": "2027-02-03T10:00:00+03:00", "endDate": "2027-02-03T12:30:00+03:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Ресторан River Side", "address": {"@type": "PostalAddress", "streetAddress": "Фрунзенская наб., 32", "addressLocality": "Москва", "addressCountry": "RU"}}, "offers": {"@type": "Offer", "price": "3500", "priceCurrency": "RUB", "url": "https://aim-interims.ru/breakfast-moscow-0302/", "availability": "https://schema.org/LimitedAvailability"}, "organizer": {"@type": "Organization", "name": "Ассоциация Интерим Менеджеров", "url": "https://aim-interims.ru/"}}</script>
 </head>
 <body>
 <header class="site">
@@ -140,7 +128,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li><a href="/#partners">Партнёры</a></li>
       <li><a href="/#contacts">Контакты</a></li>
     </ul>
-    <a class="btn" href="#register">Записаться</a>
+    <a class="btn" href="#register">Регистрация</a>
   </div>
 </header>
 <div class="wrap">
@@ -150,18 +138,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div>
       <div class="eyebrow">Бизнес-завтрак · Москва · 3 февраля 2027</div>
       <h1 style="margin-top:14px">Интерим <span>как следующая ступень карьерной лестницы</span></h1>
-      <p class="lead">Живой разговор за одним столом для собственника бизнеса и топ-менеджера. Только 15 мест.</p>
+      <p class="lead">Живой разговор за одним столом для собственника бизнеса и топ-менеджера. Только 15 человек.</p>
       <div class="facts">
-        <div class="fact"><b>3 февраля, среда, 10:00</b><small>сбор гостей в 09:45 · до 12:30</small></div>
+        <div class="fact"><b>3 февраля, 10:00</b><small>среда · сбор гостей в 09:45 · до 12:30</small></div>
         <div class="fact"><b>River Side</b><small>Фрунзенская наб. 32, Москва</small></div>
       </div>
-      <a class="btn" href="#register">Записаться</a><span class="seats">стоимость 3500 ₽</span>
+      <a class="btn" href="#register">Регистрация</a><span class="seats">всего 15 мест</span>
     </div>
   </div>
 </div>
 <section id="speakers">
   <div class="wrap">
-    <div class="eyebrow">Ведущий</div>
+    <div class="eyebrow">Спикеры</div>
     <h2>С кем вы проведёте утро</h2>
     <div class="speakers">
       <article class="spk">
@@ -176,6 +164,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           </ul>
         </div>
       </article>
+      <article class="spk">
+        <img src="ilgiz.webp" alt="Ильгиз Валинуров" style="object-position:50% 6%">
+        <div class="t">
+          <h3>Ильгиз Валинуров</h3>
+          <div class="role">Хедхантер и карьерный консультант топ-менеджеров</div>
+          <ul>
+            <li>30 000 собеседований с руководителями</li>
+            <li>Автор 12 книг о поиске персонала и карьере</li>
+            <li>Трижды карьерный консультант года, преподаватель MBA</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -184,13 +184,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap cols">
     <div>
       <div class="eyebrow">Программа</div>
-      <h2>За время завтрака разберём</h2>
+      <h2>За 2,5 часа разберём</h2>
       <ul class="list">
-        <li>Что такое интерим-менеджмент и чем он отличается от штатного руководителя и от консалтинга</li>
-        <li>Когда собственнику выгоднее временный управленец, который отвечает за результат, а не за должность</li>
-        <li>Какие задачи компании отдают интеримам сегодня и как выглядит проект от первого звонка до результата</li>
-        <li>Как топ-менеджеру построить следующую ступень карьеры через проектную работу</li>
-        <li>Открытый разговор: ваши вопросы по вашему бизнесу</li>
+        <li>Чем интерим отличается от штатного топ-менеджера и почему собственники платят за результат, а не за должность</li>
+        <li>Как переупаковать свой опыт, не уходя из найма прямо сейчас</li>
+        <li>Какие задачи компании отдают интеримам сегодня</li>
+        <li>Живой разговор с Ильгизом Валинуровым: спросите то, о чём не спросишь на собеседовании</li>
       </ul>
     </div>
     <div>
@@ -205,7 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </ul>
     </div>
   </div>
-  <div class="wrap" style="margin-top:28px"><p class="quote">Без презентаций на сто слайдов: один стол, кофе и честный разговор.</p></div>
+  <div class="wrap" style="margin-top:28px"><p class="quote">Без презентаций на сто слайдов: один стол, пятнадцать человек, кофе и честный разговор.</p></div>
 </section>
 
 <section id="place">
@@ -214,15 +213,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div>
         <div class="eyebrow">Когда и где</div>
         <p class="big" style="margin:14px 0 8px">3 февраля</p>
-        <p style="margin:0;font-size:20px;font-weight:700">Среда, 10:00–12:30</p>
+        <p style="margin:0;font-size:20px;font-weight:700">среда, 10:00–12:30</p>
         <p style="margin:6px 0 0;font-size:16px">сбор гостей в 09:45</p>
       </div>
       <dl>
-        <dt>Город</dt><dd>Москва</dd>
-        <dt>Место</dt><dd>Ресторан River Side</dd>
+        <dt>Место</dt><dd>Ресторан «River Side»</dd>
         <dt>Адрес</dt><dd>Москва, Фрунзенская набережная, 32</dd>
         <dt>Формат</dt><dd>Бизнес-завтрак, 2,5 часа, сбор гостей в 09:45</dd>
-        <dt>Участие</dt><dd>Стоимость завтрака 3500 ₽, только 15 мест</dd>
+        <dt>Участие</dt><dd>Оргвзнос 3500 ₽, максимум 15 человек</dd>
+        <dt>Карта</dt><dd><a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A4%D1%80%D1%83%D0%BD%D0%B7%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%2032" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></dd>
       </dl>
     </div>
   </div>
@@ -233,8 +232,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="form-card">
       <div>
         <div class="eyebrow">Запись</div>
-        <h2>Забронируйте место</h2>
-        <p style="color:var(--muted);margin:0">Заполнение занимает минуту. После записи организатор Андрей Фомин свяжется с вами в Telegram, сообщит порядок оплаты (стоимость завтрака 3500 ₽).</p>
+        <h2>Зарегистрируйтесь</h2>
+        <p style="color:var(--muted);margin:0">Мест всего 15, стоимость 3500 ₽. Заполнение занимает минуту. После регистрации Андрей Фомин свяжется с вами в Telegram и сообщит порядок оплаты.</p>
       </div>
       <div>
         <form class="reg" id="regform" novalidate>
@@ -247,14 +246,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <label>Аккаунт в Telegram<input name="tg" placeholder="@username" required maxlength="60"></label>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="err" id="err" role="alert"></div>
-          <button class="btn" type="submit" id="go">Записаться</button>
+          <button class="btn" type="submit" id="go">Регистрация</button>
           <p class="note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных для организации мероприятия.</p>
         </form>
         <div class="done" id="done">
-          <h3>Вы записаны ✅</h3>
-          <p>Организатор Андрей Фомин свяжется с вами в Telegram и сообщит порядок оплаты (стоимость завтрака 3500 ₽). Можно написать ей первым.</p>
+          <h3>Вы зарегистрированы ✅</h3>
+          <p>Андрей Фомин свяжется с вами в Telegram и сообщит порядок оплаты (стоимость завтрака 3500 ₽). Можно написать ему первым.</p>
           <a class="btn" href="https://t.me/AndreyAFomin" target="_blank" rel="noopener">Написать организатору в Telegram</a>
-          <p>Бизнес-завтрак · Москва · 3 февраля 2027, среда, сбор гостей в 09:45, начало в 10:00, до 12:30 · ресторан River Side, Фрунзенская наб. 32</p>
+          <p>3 февраля, среда, сбор гостей в 09:45, начало в 10:00, до 12:30 · ресторан River Side, Москва, Фрунзенская наб. 32</p>
           <p>Пока ждёте: <a href="https://t.me/aim_interims" target="_blank" rel="noopener">канал интеримов в Telegram</a> и <a href="https://aim-interims.ru/">сайт АИМ</a>.</p>
         </div>
       </div>
@@ -262,21 +261,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<aside class="float" aria-label="Ссылки АИМ">
-  <small>АИМ</small>
-  <a href="https://t.me/aim_interims" target="_blank" rel="noopener">Канал интеримов в Telegram</a>
-  <a class="alt" href="https://aim-interims.ru/">Сайт АИМ</a>
-</aside>
 <footer>
   <div class="wrap">
-    <span>Ассоциация Интерим Менеджеров · <a href="https://aim-interims.ru/">aim-interims.ru</a> · <a href="https://t.me/aim_interims" target="_blank" rel="noopener">t.me/aim_interims</a></span>
-    <span>Организатор: Telegram @AndreyAFomin · af@aiminterims.ru</span>
+    <span>Ассоциация Интерим Менеджеров · <a href="https://t.me/aim_interims" target="_blank" rel="noopener">t.me/aim_interims</a></span>
+    <span>Вопросы: Telegram @AndreyAFomin · af@aiminterims.ru</span>
   </div>
 </footer>
 
 <script>
 (function(){
-  // Заявка уходит только в CRM АИМ и записывается на партнёра (partner). Make и бот Андрея не используются.
+  // Заявка уходит только в CRM АИМ (ответственный: администратор). Make и бот не используются.
   var CRM='https://yzhwtuorejhjfspizkvp.supabase.co/functions/v1/crm-event-intake?type=business_breakfast&city=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&date=2027-02-03';
   var f=document.getElementById('regform'),err=document.getElementById('err'),go=document.getElementById('go');
   function normTg(v){v=(v||'').trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'').replace(/^@/,'').split('?')[0].replace(/\/$/,'');return v?'@'+v:''}
@@ -291,7 +285,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     go.disabled=true;go.textContent='Отправляем…';
     fetch(CRM,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(v).toString()}).then(function(){
       document.querySelector('.form-card').classList.add('sent');
-    }).catch(function(){go.disabled=false;go.textContent='Записаться';err.textContent='Не удалось отправить. Проверьте интернет или напишите организатору @AndreyAFomin.'});
+    }).catch(function(){go.disabled=false;go.textContent='Регистрация';err.textContent='Не удалось отправить. Проверьте интернет или напишите организатору @AndreyAFomin.'});
   });
 })();
 </script>
