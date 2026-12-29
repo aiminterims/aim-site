@@ -140,7 +140,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li><a href="/#partners">Партнёры</a></li>
       <li><a href="/#contacts">Контакты</a></li>
     </ul>
-    <a class="btn" href="#register">Записаться</a>
+    <a class="btn" href="#register">Регистрация</a>
   </div>
 </header>
 <div class="wrap">
@@ -155,7 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="fact"><b>21 января, четверг, 10:00–12:30</b><small>сбор гостей в 10:00, начало в 10:15</small></div>
         <div class="fact"><b>Брассери Альпинисты</b><small>Красная Поляна, ул. Эстонская, 105</small></div>
       </div>
-      <a class="btn" href="#register">Записаться</a><span class="seats">стоимость 3500 ₽</span>
+      <a class="btn" href="#register">Регистрация</a><span class="seats">стоимость 3500 ₽</span>
     </div>
   </div>
 </div>
@@ -232,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="form-card">
       <div>
         <div class="eyebrow">Запись</div>
-        <h2>Забронируйте место</h2>
+        <h2>Зарегистрируйтесь</h2>
         <p style="color:var(--muted);margin:0">Заполнение занимает минуту. После записи организатор Екатерина Чубарева свяжется с вами в Telegram, сообщит порядок оплаты (стоимость завтрака 3500 ₽).</p>
       </div>
       <div>
@@ -246,7 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <label>Аккаунт в Telegram<input name="tg" placeholder="@username" required maxlength="60"></label>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="err" id="err" role="alert"></div>
-          <button class="btn" type="submit" id="go">Записаться</button>
+          <button class="btn" type="submit" id="go">Регистрация</button>
           <p class="note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных для организации мероприятия.</p>
         </form>
         <div class="done" id="done">
@@ -290,7 +290,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     go.disabled=true;go.textContent='Отправляем…';
     fetch(CRM,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(v).toString()}).then(function(){
       document.querySelector('.form-card').classList.add('sent');
-    }).catch(function(){go.disabled=false;go.textContent='Записаться';err.textContent='Не удалось отправить. Проверьте интернет или напишите организатору @k_ate_ch.'});
+    }).catch(function(){go.disabled=false;go.textContent='Регистрация';err.textContent='Не удалось отправить. Проверьте интернет или напишите организатору @k_ate_ch.'});
   });
 })();
 </script>
