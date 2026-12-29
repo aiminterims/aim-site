@@ -233,7 +233,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div>
         <div class="eyebrow">Запись</div>
         <h2>Зарегистрируйтесь</h2>
-        <p style="color:var(--muted);margin:0">Мест всего 15, стоимость 3500 ₽. Заполнение занимает минуту. После регистрации Андрей Фомин свяжется с вами в Telegram и сообщит порядок оплаты.</p>
+        <p style="color:var(--muted);margin:0">Мест всего 15, оргвзнос 3500 ₽. Заполнение занимает минуту. После регистрации вы получите в Telegram подтверждение и QR-код для оплаты оргвзноса, а накануне встречи мы напомним о ней.</p>
       </div>
       <div>
         <form class="reg" id="regform" novalidate>
@@ -251,10 +251,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </form>
         <div class="done" id="done">
           <h3>Вы зарегистрированы ✅</h3>
-          <p>Андрей Фомин свяжется с вами в Telegram и сообщит порядок оплаты (стоимость завтрака 3500 ₽). Можно написать ему первым.</p>
-          <a class="btn" href="https://t.me/AndreyAFomin" target="_blank" rel="noopener">Написать организатору в Telegram</a>
-          <p>3 февраля, среда, сбор гостей в 09:45, начало в 10:00, до 12:30 · ресторан River Side, Москва, Фрунзенская наб. 32</p>
-          <p>Пока ждёте: <a href="https://t.me/aim_interims" target="_blank" rel="noopener">канал интеримов в Telegram</a> и <a href="https://aim-interims.ru/">сайт АИМ</a>.</p>
+          <p>Остался один шаг: нажмите кнопку ниже и в Telegram нажмите Start. Бот пришлёт подтверждение и QR-код для оплаты оргвзноса 3500 ₽. Чек просим прислать в Telegram @AndreyAFomin.</p>
+          <a class="btn" id="tglink" href="https://t.me/Andrey_Fomin_TeamBot" target="_blank" rel="noopener">Получить подтверждение в Telegram</a>
+          <p>3 февраля, среда, сбор гостей в 09:45, начало в 10:00, до 12:30 · ресторан «River Side», Москва, Фрунзенская наб. 32</p>
         </div>
       </div>
     </div>
@@ -270,9 +269,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 (function(){
-  // Заявка уходит только в CRM АИМ (ответственный: администратор). Make и бот не используются.
-  var CRM='https://yzhwtuorejhjfspizkvp.supabase.co/functions/v1/crm-event-intake?type=business_breakfast&city=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&date=2027-02-03';
+  var HOOK='https://hook.eu1.make.com/ipsmt2yvkqny85qxdgulsvx45xx9tlpd';
+  var BOT='https://t.me/Andrey_Fomin_TeamBot';
   var f=document.getElementById('regform'),err=document.getElementById('err'),go=document.getElementById('go');
+  function rid(){var a='abcdefghijklmnopqrstuvwxyz0123456789',s='';for(var i=0;i<10;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
   function normTg(v){v=(v||'').trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'').replace(/^@/,'').split('?')[0].replace(/\/$/,'');return v?'@'+v:''}
   f.addEventListener('submit',function(e){
     e.preventDefault();err.textContent='';
@@ -282,10 +282,37 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     if(v.phone.replace(/\D/g,'').length<10){err.textContent='Проверьте номер телефона.';return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){err.textContent='Проверьте email.';return}
     if(!/^@[A-Za-z0-9_]{4,32}$/.test(v.tg)){err.textContent='Укажите аккаунт Telegram в формате @username.';return}
-    go.disabled=true;go.textContent='Отправляем…';
-    fetch(CRM,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(v).toString()}).then(function(){
-      document.querySelector('.form-card').classList.add('sent');
-    }).catch(function(){go.disabled=false;go.textContent='Регистрация';err.textContent='Не удалось отправить. Проверьте интернет или напишите организатору @AndreyAFomin.'});
+    if(!f._rid)f._rid=rid();v.rid=f._rid;v.event='03.02.2027';v.eventtext='3 февраля';go.disabled=true;go.textContent='Отправляем…';
+    var body=new URLSearchParams(v).toString();
+    try{fetch('https://yzhwtuorejhjfspizkvp.supabase.co/functions/v1/crm-event-intake?type=business_breakfast&city='+encodeURIComponent('Москва')+'&date=2027-02-03',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,keepalive:true}).catch(function(){})}catch(e){}
+    function ok(){document.getElementById('tglink').href=BOT+'?start=mx_'+v.rid;document.querySelector('.form-card').classList.add('sent');}
+    function viaFrame(){
+      return new Promise(function(res){
+        try{
+          var n='fr'+Date.now(),fr=document.createElement('iframe');fr.name=n;fr.style.display='none';
+          var fm=document.createElement('form');fm.method='POST';fm.action=HOOK;fm.target=n;fm.style.display='none';
+          Object.keys(v).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=v[k];fm.appendChild(i)});
+          document.body.appendChild(fr);document.body.appendChild(fm);fm.submit();setTimeout(function(){res(true)},2500);
+        }catch(e){res(false)}
+      });
+    }
+    var PROXY='https://yzhwtuorejhjfspizkvp.supabase.co/functions/v1/reg-proxy?e=msk17';
+    function tryDirect(){
+      var c=new AbortController(),t=setTimeout(function(){c.abort()},7000);
+      return fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,signal:c.signal,keepalive:true}).then(function(){clearTimeout(t);return true},function(){clearTimeout(t);return false});
+    }
+    function tryProxy(){
+      var c=new AbortController(),t=setTimeout(function(){c.abort()},9000);
+      return fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,signal:c.signal}).then(function(r){clearTimeout(t);return r.ok},function(){clearTimeout(t);return false});
+    }
+    function tryFetch(a){return a%2===0?tryDirect().then(function(x){return x||tryProxy()}):tryProxy().then(function(x){return x||tryDirect()})}
+    function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+    (async function(){
+      for(var a=0;a<3;a++){if(await tryFetch(a)){ok();return}await wait(1200*(a+1))}
+      try{if(navigator.sendBeacon&&navigator.sendBeacon(HOOK,new Blob([body],{type:'application/x-www-form-urlencoded'}))){await wait(1500);ok();return}}catch(e){}
+      if(await viaFrame()){ok();return}
+      go.disabled=false;go.textContent='Регистрация';err.textContent='Не удалось отправить. Нажмите ещё раз или напишите @AndreyAFomin.';
+    })();
   });
 })();
 </script>
