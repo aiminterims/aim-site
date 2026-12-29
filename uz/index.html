@@ -38,6 +38,8 @@ section{padding-block:clamp(56px,8vw,96px)}
 .alt{background:var(--bg2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:17px;border-radius:999px;padding:15px 28px;border:2px solid var(--accent);transition:filter .15s,transform .15s}
 .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.soon{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
+.btn.soon:hover{filter:none;transform:none}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--fg)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
@@ -107,7 +109,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(35,35,37,.92);backdrop-f
 /* events */
 .events{display:flex;flex-direction:column;gap:10px;margin-top:26px}
 .ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 18px;padding:14px 18px}
-.ev .when{display:flex;flex-wrap:wrap;gap:6px;width:236px}
+.ev .when{display:flex;flex-wrap:wrap;gap:6px;width:190px}
+.ev h3 small{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--muted)}
 .ev .pill{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--surface2);color:var(--fg)}
 .ev .pill.a{background:var(--accent);color:var(--accent-ink)}
 .ev h3{font-size:15px;line-height:1.3;font-family:var(--body);font-weight:700}
@@ -306,33 +309,49 @@ footer img{height:36px;width:auto}
 <div class="events">
 <!--EVENTS-->
 <div class="card ev reveal">
-<div class="when"><span class="pill a" data-d="12-08">8-dekabr</span><span class="pill">Moskva</span></div>
-<h3>Премия "Топ 1000 российских менеджеров"</h3>
-<a class="btn" href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">Batafsil</a>
+<div class="when"><span class="pill a" data-d="01-12">12-yanvar</span><span class="pill">Сочи</span></div>
+<h3>Бизнес-завтрак: Интерим топ-менеджер: когда бизнесу нужен результат, а не долгий поиск топ-менеджера<small>Кому интересно: собственнику бизнеса и топ-менеджеру, только 15 мест</small></h3>
+<a class="btn" href="/breakfast-sochi-0112/">Roʻyxatdan oʻtish</a>
 </div>
 <div class="card ev reveal">
-<div class="when"><span class="pill a" data-d="12-14">14-dekabr</span><span class="pill">Moskva</span></div>
-<h3>Совет Экспертов</h3>
-<a class="btn" href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">Batafsil</a>
+<div class="when"><span class="pill a" data-d="01-14">14-yanvar</span><span class="pill">Onlayn</span></div>
+<h3>Презентация Школы Интеримов</h3>
+<span aria-disabled="true" class="btn soon">Скоро откроется регистрация</span>
 </div>
 <div class="card ev reveal">
-<div class="when"><span class="pill a" data-d="12-15">15-dekabr</span><span class="pill">Moskva</span></div>
-<h3>Квартирник с Владимиром Волошиным «Бизнес как спорт: стратегия выносливости в условиях неопределённости»</h3>
-<a class="btn" href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">Batafsil</a>
+<div class="when"><span class="pill a" data-d="01-21">21-yanvar</span><span class="pill">Onlayn</span></div>
+<h3>CEO напрокат: мода или новая реальность? Открытая дискуссия</h3>
+<span aria-disabled="true" class="btn soon">Скоро откроется регистрация</span>
 </div>
 <div class="card ev reveal">
-<div class="when"><span class="pill a" data-d="12-16">16-dekabr</span><span class="pill">Moskva</span><span class="pill">Нет мест</span></div>
-<h3>Бизнес-завтрак "Интерим, как следующая ступень карьерного трека" со специальными гостями — выпускниками Школы интеримов. Только 15 человек.</h3>
+<div class="when"><span class="pill a" data-d="01-21">21-yanvar</span><span class="pill">Сочи</span></div>
+<h3>Бизнес-завтрак: Интерим топ-менеджер: когда бизнесу нужен результат, а не долгий поиск топ-менеджера<small>Кому интересно: собственнику бизнеса и топ-менеджеру, только 15 мест</small></h3>
+<a class="btn" href="/breakfast-sochi-0121/">Roʻyxatdan oʻtish</a>
 </div>
 <div class="card ev reveal">
-<div class="when"><span class="pill a" data-d="12-17">17-dekabr</span><span class="pill">Moskva</span></div>
-<h3>Бизнес-завтрак "Интерим, как следующая ступень карьерного трека". Только 15 человек.</h3>
-<a class="btn" href="/breakfast-1217/">Roʻyxatdan oʻtish</a>
+<div class="when"><span class="pill a" data-d="02-02">2-fevral</span><span class="pill">Moskva</span></div>
+<h3>Ужин: 2027, новые стратегии в рекрутинге</h3>
+<span aria-disabled="true" class="btn soon">Скоро откроется регистрация</span>
 </div>
 <div class="card ev reveal">
-<div class="when"><span class="pill a" data-d="12-17">17-dekabr</span><span class="pill">Moskva</span></div>
-<h3>Квартирник Хедлайнеров</h3>
-<a class="btn" href="https://t.me/AndreyAFomin" rel="noopener" target="_blank">Batafsil</a>
+<div class="when"><span class="pill a" data-d="02-03">3-fevral</span><span class="pill">Moskva</span></div>
+<h3>Бизнес-завтрак: Интерим как следующая ступень карьерной лестницы<small>Кому интересно: собственнику бизнеса и топ-менеджеру, только 15 мест</small></h3>
+<a class="btn" href="/breakfast-moscow-0302/">Roʻyxatdan oʻtish</a>
+</div>
+<div class="card ev reveal">
+<div class="when"><span class="pill a" data-d="02-03">3-fevral</span><span class="pill">Moskva</span></div>
+<h3>Квартирник: Интерим как следующая ступень карьерной лестницы<small>Кому интересно: собственнику бизнеса и топ-менеджеру, только 15 мест</small></h3>
+<a class="btn" href="https://t.me/ilgizvalinurov" rel="noopener" target="_blank">Roʻyxatdan oʻtish</a>
+</div>
+<div class="card ev reveal">
+<div class="when"><span class="pill a" data-d="02-05">5-fevral</span><span class="pill">Moskva</span></div>
+<h3>Форум Базовые стратегии, Синергия</h3>
+<span aria-disabled="true" class="btn soon">Скоро откроется регистрация</span>
+</div>
+<div class="card ev reveal">
+<div class="when"><span class="pill a">19–21 марта</span><span class="pill">Moskva</span></div>
+<h3>Выездное обучение офлайн и конференция: Интеримы как новый способ управлять бизнесом в условиях перемен</h3>
+<span aria-disabled="true" class="btn soon">Скоро откроется регистрация</span>
 </div>
 <!--/EVENTS-->
 </div>
