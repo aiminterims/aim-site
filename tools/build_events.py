@@ -4,6 +4,7 @@
 C - дата, D - город, F (или E, если F пуста) - описание,
 J (необязательно) - ссылка на страницу записи, например /breakfast/: тогда кнопка «Записаться».
 Если в J написано soon (или скоро) - вместо кнопки метка «Скоро откроется регистрация».
+L (необязательно) - текст кнопки, если нужен не стандартный (по умолчанию «Регистрация»), например «Участвовать».
 K (необязательно) - короткая пометка под названием, например «Кому интересно: ... только 15 мест»."""
 import re, sys, html, datetime
 from openpyxl import load_workbook
@@ -39,7 +40,7 @@ def main(xlsx='data/events.xlsx', page='index.html'):
         if str(ws[f'{X_COL}{r}'].value or '').strip().lower() != 'x': continue
         text = next((str(ws[f'{c}{r}'].value).strip() for c in TEXT_COLS if ws[f'{c}{r}'].value), '')
         if not text: continue
-        rows.append(dict(date=fmt_date(ws[f'{DATE_COL}{r}'].value), city=city(ws[f'{CITY_COL}{r}'].value), text=text, link=str(ws[f'J{r}'].value or '').strip(), note=str(ws[f'K{r}'].value or '').strip()))
+        rows.append(dict(date=fmt_date(ws[f'{DATE_COL}{r}'].value), city=city(ws[f'{CITY_COL}{r}'].value), text=text, link=str(ws[f'J{r}'].value or '').strip(), note=str(ws[f'K{r}'].value or '').strip(), label=str(ws[f'L{r}'].value or '').strip()))
     rows.sort(key=sort_key)
     cards = []
     for e in rows:
@@ -47,7 +48,7 @@ def main(xlsx='data/events.xlsx', page='index.html'):
         if e['link'].lower() in ('soon', 'скоро'):
             btn = '<span class="btn soon" aria-disabled="true">Скоро откроется регистрация</span>'
         else:
-            href, label = (e['link'], 'Записаться') if e['link'] else (CONTACT, 'Узнать подробнее')
+            href, label = (e['link'], e['label'] or 'Регистрация') if e['link'] else (CONTACT, 'Узнать подробнее')
             ext = href.startswith('http')
             btn = f'<a class="btn" href="{html.escape(href)}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>{label}</a>'
         cards.append(f'''      <div class="card ev reveal">
