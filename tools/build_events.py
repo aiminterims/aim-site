@@ -2,7 +2,9 @@
 """Читает data/events.xlsx и обновляет блок мероприятий в index.html.
 Берутся только строки, где в колонке I стоит x. Используются колонки:
 C - дата, D - город, F (или E, если F пуста) - описание,
-J (необязательно) - ссылка на страницу записи, например /breakfast/: тогда кнопка «Записаться»."""
+J (необязательно) - ссылка на страницу записи, например /breakfast/: тогда кнопка «Записаться».
+Если в J написано soon (или скоро) - вместо кнопки метка «Скоро откроется регистрация».
+K (необязательно) - короткая пометка под названием, например «Кому интересно: ... только 15 мест»."""
 import re, sys, html, datetime
 from openpyxl import load_workbook
 
@@ -26,7 +28,7 @@ def city(v):
     return 'Санкт-Петербург' if s.lower() in ('с-петербург', 'спб', 'санкт-петербург') else s
 
 def sort_key(row):
-    m = re.match(r'(\d+)\s+(\S+)', row['date'])
+    m = re.match(r'(\d+)(?:[–-]\d+)?\s+(\S+)', row['date'])
     if not m: return (99, 99)
     return (next((i for i, n in enumerate(MONTHS) if n == m.group(2)), 99), int(m.group(1)))
 
@@ -37,15 +39,21 @@ def main(xlsx='data/events.xlsx', page='index.html'):
         if str(ws[f'{X_COL}{r}'].value or '').strip().lower() != 'x': continue
         text = next((str(ws[f'{c}{r}'].value).strip() for c in TEXT_COLS if ws[f'{c}{r}'].value), '')
         if not text: continue
-        rows.append(dict(date=fmt_date(ws[f'{DATE_COL}{r}'].value), city=city(ws[f'{CITY_COL}{r}'].value), text=text, link=str(ws[f'J{r}'].value or '').strip()))
+        rows.append(dict(date=fmt_date(ws[f'{DATE_COL}{r}'].value), city=city(ws[f'{CITY_COL}{r}'].value), text=text, link=str(ws[f'J{r}'].value or '').strip(), note=str(ws[f'K{r}'].value or '').strip()))
     rows.sort(key=sort_key)
     cards = []
     for e in rows:
-        href, label = (e['link'], 'Записаться') if e['link'] else (CONTACT, 'Узнать подробнее')
+        note = f"<small>{html.escape(e['note'])}</small>" if e['note'] else ''
+        if e['link'].lower() in ('soon', 'скоро'):
+            btn = '<span class="btn soon" aria-disabled="true">Скоро откроется регистрация</span>'
+        else:
+            href, label = (e['link'], 'Записаться') if e['link'] else (CONTACT, 'Узнать подробнее')
+            ext = href.startswith('http')
+            btn = f'<a class="btn" href="{html.escape(href)}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>{label}</a>'
         cards.append(f'''      <div class="card ev reveal">
         <div class="when"><span class="pill a">{html.escape(e['date'])}</span><span class="pill">{html.escape(e['city'])}</span></div>
-        <h3>{html.escape(e['text'])}</h3>
-        <a class="btn" href="{html.escape(href)}"{'' if e['link'] else ' target="_blank" rel="noopener"'}>{label}</a>
+        <h3>{html.escape(e['text'])}{note}</h3>
+        {btn}
       </div>''')
     if not cards:
         cards = ['      <div class="card ev reveal"><h3>Ближайшие мероприятия скоро появятся</h3><a class="btn" href="%s" target="_blank" rel="noopener">Следить в Telegram</a></div>' % CONTACT]
